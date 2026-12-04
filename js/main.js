@@ -98,6 +98,24 @@
   var yr = document.querySelectorAll(".current-year");
   yr.forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  /* Numbered services accordion */
+  var svcHeads = document.querySelectorAll(".svc-row-head");
+  svcHeads.forEach(function (head) {
+    var body = head.nextElementSibling;
+    head.addEventListener("click", function () {
+      var open = head.getAttribute("aria-expanded") === "true";
+      // close others
+      svcHeads.forEach(function (h) {
+        if (h !== head) {
+          h.setAttribute("aria-expanded", "false");
+          if (h.nextElementSibling) h.nextElementSibling.style.maxHeight = null;
+        }
+      });
+      head.setAttribute("aria-expanded", open ? "false" : "true");
+      if (body) body.style.maxHeight = open ? null : body.scrollHeight + "px";
+    });
+  });
+
   /* Fast, subtle scroll fade-ins */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var revealEls = document.querySelectorAll("[data-reveal], [data-reveal-group]");

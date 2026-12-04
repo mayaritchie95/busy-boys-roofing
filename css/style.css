@@ -828,3 +828,74 @@ section.tight { padding-block: var(--s-5); }
   .hero-strip span { padding-left: 0; }
   .hero-strip span::before { display: none; }
 }
+
+/* ==========================================================================
+   ROOFLET-STRUCTURE SECTIONS (v6)
+   ========================================================================== */
+
+/* ---- Dark quote card overlapping below the hero ---- */
+.quote-band { position: relative; background: var(--mist); }
+.quote-card {
+  background: var(--navy); color: #fff; border-radius: var(--radius-xl);
+  padding: 40px; display: grid; grid-template-columns: .85fr 1.15fr; gap: 40px;
+  align-items: start; box-shadow: var(--shadow-lg); margin-top: -90px; position: relative; z-index: 3;
+}
+.quote-card-intro h2 { color: #fff; font-size: clamp(1.8rem,3vw,2.4rem); }
+.quote-card-intro p { color: #cdd6ea; font-size: 1.05rem; }
+.quote-card-intro a { color: #ff9ba2; font-weight: 700; }
+.quote-card .hero-form {
+  background: transparent; box-shadow: none; padding: 0; color: #fff;
+}
+.quote-card .hero-form h2 { color: #fff; }
+.quote-card .hero-form .hf-sub { color: #cdd6ea; }
+.quote-card .hero-form label { color: #e4e9f3; }
+.quote-card .hero-form input, .quote-card .hero-form select, .quote-card .hero-form textarea {
+  background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); color: #fff;
+}
+.quote-card .hero-form input::placeholder { color: #9aa7c4; }
+.quote-card .hero-form .form-note { color: #aab6d2; }
+.quote-card .hero-form .form-note a { color: #ff9ba2; }
+
+/* ---- Numbered services accordion ---- */
+.services-list-section { background: #10192f; color: #fff; }
+.services-list-section .section-head h2 { color: #fff; }
+.services-list-section .section-head p { color: #c3cde3; }
+.svc-list { max-width: 1000px; margin-inline: auto; border-top: 1px solid rgba(255,255,255,.14); }
+.svc-row { border-bottom: 1px solid rgba(255,255,255,.14); }
+.svc-row-head {
+  width: 100%; background: transparent; border: 0; cursor: pointer; color: #fff;
+  display: flex; align-items: center; gap: 24px; padding: 26px 4px; text-align: left;
+}
+.svc-num { font-family: var(--ff-head); font-weight: 700; font-size: 1.1rem; color: #ff6b76; min-width: 34px; }
+.svc-title {
+  font-family: var(--ff-head); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(1.3rem, 2.6vw, 2rem); line-height: 1.05; flex: 1; letter-spacing: -.01em;
+}
+.svc-toggle {
+  font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: #aab6d2; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px;
+}
+.svc-toggle::after {
+  content:""; width: 8px; height: 8px; border-right: 2px solid #aab6d2;
+  border-bottom: 2px solid #aab6d2; transform: rotate(45deg); transition: transform .2s ease;
+}
+.svc-row-head[aria-expanded="true"] .svc-toggle::after { transform: rotate(-135deg); }
+.svc-row-head[aria-expanded="true"] .svc-title { color: #ff9ba2; }
+.svc-row-body {
+  max-height: 0; overflow: hidden; transition: max-height .3s ease;
+}
+.svc-row-body > * { margin-left: 58px; max-width: 70ch; }
+.svc-row-body p { color: #c3cde3; padding-bottom: 6px; }
+.svc-row-body .card-link { color: #ff9ba2; display: inline-block; margin-bottom: 26px; }
+.svc-row-head[aria-expanded="true"] + .svc-row-body { padding-top: 2px; }
+
+/* ---- red feature band (tfeature on light already exists; make a plain variant) ---- */
+.tfeature-section { background: #fff; }
+
+@media (max-width: 860px) {
+  .quote-card { grid-template-columns: 1fr; gap: 28px; padding: 30px; margin-top: -70px; }
+  .svc-row-head { gap: 16px; padding: 20px 2px; }
+  .svc-toggle { font-size: 0; }
+  .svc-toggle::after { width: 10px; height: 10px; }
+  .svc-row-body > * { margin-left: 50px; }
+}
