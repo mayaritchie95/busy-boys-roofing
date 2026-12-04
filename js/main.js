@@ -133,3 +133,14 @@
     revealEls.forEach(function (el) { io.observe(el); });
   }
 })();
+
+// Reviews carousel arrows
+(function(){
+  var track=document.querySelector('.rv-track'); if(!track) return;
+  document.querySelectorAll('[data-rv]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var card=track.querySelector('.rv'); var step=card?card.getBoundingClientRect().width+26:320;
+      track.scrollBy({left:btn.getAttribute('data-rv')==='next'?step:-step,behavior:'smooth'});
+    });
+  });
+})();
