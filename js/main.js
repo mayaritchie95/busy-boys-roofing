@@ -19,6 +19,17 @@
     });
   }
 
+  /* Sticky header shadow on scroll */
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var onScroll = function () {
+      if (window.scrollY > 10) header.classList.add("scrolled");
+      else header.classList.remove("scrolled");
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   /* Back to top */
   var toTop = document.querySelector(".to-top");
   if (toTop) {
