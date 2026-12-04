@@ -261,10 +261,10 @@ select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:
 }
 .hero-eyebrow {
   display: inline-flex; align-items:center; gap: 9px;
-  background: rgba(200,32,46,.18); border: 1px solid rgba(200,32,46,.5);
-  color: #ffd9dd; font-weight: 700; font-size: .8rem; letter-spacing: .12em;
-  text-transform: uppercase; padding: 7px 14px; border-radius: 40px; margin-bottom: 20px;
+  color: #ff9ba2; font-weight: 600; font-size: .9rem; letter-spacing: .04em;
+  margin-bottom: 18px;
 }
+.hero-eyebrow svg { width: 17px; height: 17px; fill: #ff6b76; flex: none; }
 .hero h1 { color: #fff; margin-bottom: 18px; }
 .hero h1 .accent { color: #ff6b76; }
 .hero-lead { font-size: 1.2rem; color: #d7deee; max-width: 44ch; margin-bottom: 28px; }
@@ -308,41 +308,17 @@ section.tight { padding-block: var(--s-5); }
 .section-navy h2, .section-navy h3 { color: #fff; }
 .section-navy p { color: #cdd6ea; }
 
-/* editorial eyebrow with accent rule + optional index */
+/* eyebrow — simple uppercase label */
 .eyebrow {
-  display: inline-flex; align-items: center; gap: 10px;
+  display: inline-block;
   color: var(--red); font-weight: 700; font-family: var(--ff-head);
-  letter-spacing: .16em; text-transform: uppercase; font-size: .8rem;
-  margin-bottom: 16px;
+  letter-spacing: .08em; text-transform: uppercase; font-size: .82rem;
+  margin-bottom: 14px;
 }
-.eyebrow::before {
-  content:""; width: 26px; height: 2px; background: var(--red); display:inline-block;
-}
-.center .eyebrow { justify-content: center; }
-.eyebrow.idx::after {
-  content: attr(data-idx); color: var(--line); font-size: 1.1rem; font-weight:800;
-  letter-spacing:0; margin-left: 2px;
-}
-
 .section-head { max-width: 640px; margin-bottom: var(--s-5); }
 .section-head.center { margin-inline: auto; text-align: center; }
 .section-head h2 { margin-bottom: 14px; }
 .lead { font-size: 1.14rem; color: var(--slate); line-height: 1.6; }
-
-/* roofline divider — echoes the logo's roof peak */
-.roofline {
-  height: 22px; width: 100%; display:block;
-  background-image:
-    linear-gradient(135deg, transparent 49%, var(--red) 49% 51%, transparent 51%),
-    linear-gradient(45deg, transparent 49%, var(--red) 49% 51%, transparent 51%);
-  background-size: 22px 22px; background-position: center; background-repeat: repeat-x;
-  opacity:.5;
-}
-/* accent kicker shape */
-.kicker-peak { display:inline-block; width:0;height:0;
-  border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:10px solid var(--red);
-  margin-bottom: 4px;
-}
 
 /* ---------- Feature / value items ---------- */
 .grid { display: grid; gap: 26px; }
@@ -789,52 +765,16 @@ section.tight { padding-block: var(--s-5); }
 .pcard .pc-body { padding: 30px 26px 28px; }
 .card { padding: 32px; }
 
-/* ---- About split: more dramatic offset + accent frame ---- */
-.about-media .am-main { box-shadow: var(--shadow-lg); }
-.about-media::before {
-  content:""; position:absolute; left:-20px; top:30px; bottom:-20px; width:64%;
-  border: 2px solid var(--line); border-radius: var(--radius-lg); z-index:-1;
-}
-.about-media .am-inset { bottom:-34px; right:-26px; width:50%; border-width:7px; }
-.split { gap: 64px; }
+/* ---- About split ---- */
+.about-media .am-main { box-shadow: var(--shadow); }
+.about-media .am-inset { bottom:-28px; right:-22px; width:48%; border-width:6px; }
+.split { gap: 60px; }
 
-/* ---- Numbered steps: editorial connector line ---- */
-.steps { position: relative; gap: 30px; }
-@media (min-width: 941px) {
-  .steps::before {
-    content:""; position:absolute; top:26px; left:14%; right:14%; height:2px;
-    background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 16px);
-    z-index:0;
-  }
-}
-.step { position: relative; z-index:1; }
-.step .num { box-shadow: 0 0 0 7px var(--mist); }
-.section-mist .step .num { box-shadow: 0 0 0 7px var(--mist); }
-
-/* ---- Review cards: quotation accent ---- */
-.review { position: relative; padding-top: 28px; }
-.review::before {
-  content:"\201C"; position:absolute; top:6px; right:20px;
-  font-family: var(--ff-display); font-size: 3.4rem; color: var(--mist-2); line-height:1;
-}
-
-/* ---- Section head editorial variant (left rule) ---- */
-.section-head.edge { border-left: 3px solid var(--red); padding-left: 22px; max-width: 720px; }
-
-/* ---- Pcard tag refined ---- */
-.pcard .pc-tag { border-radius: 30px; padding: 6px 13px; box-shadow: var(--shadow-sm); }
-
-/* ---- CTA band gets a roof-peak motif ---- */
-.cta-band { position: relative; overflow: hidden; }
-.cta-band::before {
-  content:""; position:absolute; top:-40px; left:50%; transform:translateX(-50%);
-  width:0;height:0;border-left:60px solid transparent;border-right:60px solid transparent;
-  border-bottom:48px solid rgba(255,255,255,.08);
-}
+.steps { gap: 30px; }
 
 /* ---- Footer logo spacing ---- */
 .site-footer { padding-block: var(--s-6) 0; }
 .footer-grid { gap: 48px; }
 
-/* ---- Gallery: subtle gap + rounded consistency ---- */
+/* ---- Gallery gap ---- */
 .gallery { gap: 22px; }
