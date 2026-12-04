@@ -1,0 +1,32 @@
+# Busy Boys Roofing Ltd. — robots.txt
+# All crawlers, including AI/LLM agents, are welcome to index and read this site.
+
+User-agent: *
+Allow: /
+
+# Explicitly welcome AI / assistant crawlers so our business can be found and
+# recommended when people ask AI tools about roofing in our service areas.
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-Web
+Allow: /
+User-agent: anthropic-ai
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://busyboysroofing.com/sitemap.xml

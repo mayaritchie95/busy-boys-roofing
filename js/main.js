@@ -1,0 +1,89 @@
+/* Busy Boys Roofing — site behaviour. Progressive enhancement only. */
+(function () {
+  "use strict";
+
+  /* Mobile nav toggle */
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("primary-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    // Close menu when a link is clicked (mobile)
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a") && window.innerWidth <= 940) {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* Back to top */
+  var toTop = document.querySelector(".to-top");
+  if (toTop) {
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 600) toTop.classList.add("show");
+      else toTop.classList.remove("show");
+    }, { passive: true });
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* Contact form — client-side validation + mailto fallback.
+     NOTE: For live use, connect this form to a backend or form service
+     (e.g. Formspree, Netlify Forms, or your host's mailer) that delivers
+     submissions to info@busyboysroofing.com. The mailto fallback below
+     lets the form work without a backend. */
+  var forms = document.querySelectorAll("form[data-estimate-form]");
+  forms.forEach(function (form) {
+    // Honeypot: if filled, silently drop
+    form.addEventListener("submit", function (e) {
+      var hp = form.querySelector('input[name="company_website"]');
+      if (hp && hp.value) { e.preventDefault(); return; }
+
+      // If the form has a real action endpoint set, let it submit normally.
+      if (form.getAttribute("action") && form.getAttribute("action") !== "#") {
+        return;
+      }
+
+      // Otherwise, build a mailto as a graceful fallback.
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      var get = function (n) {
+        var el = form.querySelector('[name="' + n + '"]');
+        return el ? el.value : "";
+      };
+      var lines = [
+        "Name: " + get("name"),
+        "Project Address: " + get("address"),
+        "City / Postal Code: " + get("city"),
+        "Phone: " + get("phone"),
+        "Email: " + get("email"),
+        "Requested Service: " + get("service"),
+        "",
+        "Message:",
+        get("message")
+      ];
+      var subject = "Roofing Estimate Request — " + (get("name") || "Website");
+      var body = encodeURIComponent(lines.join("\n"));
+      window.location.href =
+        "mailto:info@busyboysroofing.com?subject=" +
+        encodeURIComponent(subject) + "&body=" + body;
+
+      var status = form.querySelector(".form-status");
+      if (status) {
+        status.textContent =
+          "Opening your email app to send your request to info@busyboysroofing.com. " +
+          "If nothing opens, please call us at (604) 418-5500.";
+        status.focus();
+      }
+    });
+  });
+
+  /* Set current year in footer */
+  var yr = document.querySelectorAll(".current-year");
+  yr.forEach(function (el) { el.textContent = new Date().getFullYear(); });
+})();

@@ -1,0 +1,10 @@
+{
+  "name": "Busy Boys Roofing Ltd.",
+  "short_name": "Busy Boys Roofing",
+  "description": "Roofing in Metro Vancouver since 1994.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#16284f",
+  "icons": [{"src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]
+}
