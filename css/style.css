@@ -476,3 +476,27 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .qb-phone { display: block; color: #fff; font-weight: 600; font-size: 1.35rem; margin: 2px 0 4px; }
 .qb-phone:hover { color: #fff; text-decoration: underline; }
 .bbb-text { display:inline-block; border:1px solid var(--line); padding:14px 18px; font-weight:600; color:var(--navy); font-size:.9rem; }
+
+/* ===== reference-match adjustments ===== */
+h2, h3, h4 { font-weight: 500; }
+h2 { font-size: clamp(1.55rem, 2.4vw, 1.95rem); line-height: 1.22; }
+.hero-inner { padding: 110px 24px 150px; }
+.quote-box { padding: 30px 26px 28px; }
+.quote-box h2 { font-size: 1.02rem; font-weight: 600; margin-bottom: 18px; }
+.quote-box h2 a { color: #fff; }
+.under-hero .quote-box { margin-top: -228px; }
+.hero-features { padding: 42px 0 0 max(0px, calc((min(100vw, var(--wrap-wide)) - var(--wrap)) / 2)); }
+.hero-feature h3 { font-size: 1.18rem; font-weight: 500; }
+.proj-head { align-items: start; }
+/* process: dark icon circles with numbered badge, dotted red line */
+.step-num { background: var(--ink-dark); border: 0; }
+.step-num svg { width: 22px; height: 22px; fill: #fff; }
+.step-badge { position: absolute; top: -2px; right: -2px; width: 17px; height: 17px; border-radius: 50%; background: var(--red); color: #fff; font-size: .62rem; font-weight: 600; display: grid; place-items: center; line-height: 1; }
+.step-body h3 { font-size: 1.05rem; }
+/* why-choose box icons */
+.wb-ic { display: block; margin-bottom: 14px; }
+.wb-ic svg { width: 18px; height: 18px; fill: #ff6b76; }
+/* review pager dots */
+.rv-dots { display: flex; justify-content: center; gap: 9px; margin-top: 34px; }
+.rv-dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: #b9bfca; cursor: pointer; }
+.rv-dots button[aria-current="true"] { background: var(--ink-dark); }

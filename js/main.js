@@ -144,3 +144,30 @@
     });
   });
 })();
+
+// Review pager dots
+(function(){
+  var track=document.querySelector('.rv-track'), dots=document.querySelector('.rv-dots');
+  if(!track||!dots) return;
+  var items=track.querySelectorAll('.rv');
+  function perView(){ return window.innerWidth<760?1:2; }
+  function build(){
+    dots.innerHTML='';
+    var pages=Math.ceil(items.length/perView());
+    for(var i=0;i<pages;i++){
+      var b=document.createElement('button'); b.type='button';
+      b.setAttribute('aria-label','Show reviews page '+(i+1));
+      (function(n){ b.addEventListener('click',function(){ var t=items[n*perView()]; if(t) track.scrollTo({left:t.offsetLeft-track.offsetLeft,behavior:'smooth'}); }); })(i);
+      dots.appendChild(b);
+    }
+    update();
+  }
+  function update(){
+    var w=track.scrollWidth-track.clientWidth, bs=dots.querySelectorAll('button');
+    var idx=w>0?Math.round(track.scrollLeft/w*(bs.length-1)):0;
+    bs.forEach(function(b,i){ b.setAttribute('aria-current', i===idx?'true':'false'); });
+  }
+  track.addEventListener('scroll',function(){ window.requestAnimationFrame(update); });
+  window.addEventListener('resize',build);
+  build();
+})();
