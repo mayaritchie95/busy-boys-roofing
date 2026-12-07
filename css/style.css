@@ -534,3 +534,12 @@ a.rating-box:hover { background: #e3e8f0; }
 .roof-tile .rt-ring { animation: rt-spin 16s linear infinite; transform-origin: 50% 50%; }
 .roof-tile:hover .rt-ring { animation-duration: 6s; }
 @media (prefers-reduced-motion: reduce) { .roof-tile .rt-ring { animation: none; } }
+/* badge ring: letters placed evenly around the circle, slow spin */
+.roof-tile .rt-ring { animation: rt-spin 16s linear infinite; transform-origin: 50% 50%; }
+@keyframes rt-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .roof-tile .rt-ring { animation: none; } }
+/* badge: real logo house in the middle, evenly spaced text ring that slowly turns */
+.roof-tile .rt-ring { animation: rt-spin 16s linear infinite; }
+.roof-tile .rt-roof { width: 52px; height: auto; top: 0; }
+@keyframes rt-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .roof-tile .rt-ring { animation: none; } }
