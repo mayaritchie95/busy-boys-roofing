@@ -238,10 +238,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .why-note a:hover { text-decoration: underline; }
 .why-right { position: relative; min-height: 460px; }
 .why-right img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.round-badge { position: absolute; left: 0; top: 50%; transform: translate(-50%, -50%); z-index: 3; width: 112px; height: 112px; border-radius: 50%; background: var(--red); display: grid; place-items: center; }
-.round-badge svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 18s linear infinite; }
-.round-badge .rb-arrow { width: 26px; height: 26px; fill: #fff; position: relative; }
-@keyframes spin { to { transform: rotate(360deg); } }
 
 /* Projects */
 .proj-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 30px; }
@@ -403,7 +399,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .round-badge svg.ring { animation: none; }
 }
 
 /* ==========================================================================
@@ -444,7 +439,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .why { grid-template-columns: 1fr; }
   .why-left { padding: 64px 24px; }
   .why-right { min-height: 300px; }
-  .round-badge { left: 50%; top: 0; }
   .stats { grid-template-columns: 1fr 1fr; gap: 26px 0; }
   .stat:nth-child(3) { border-left: 0; padding-left: 0; }
   .callout { grid-template-columns: 1fr; }
@@ -507,3 +501,17 @@ h3, h4, .hero-feature h3, .step-body h3, .svc-item h3, .why-box h3 { font-weight
 .hero h1, .page-hero h1 { font-weight: 500; }
 .btn { font-weight: 600; }
 .main-nav a { font-weight: 500; }
+
+/* ===== brand roofline mark (from the house on their logo) ===== */
+.kicker::before { content: ""; width: 24px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16'%3E%3Cpath d='M2 14.5h4.5V9L15 2l8.5 7v5.5H28M18.5 4.8V2.2h2.2v4.4' fill='none' stroke='%23c8202e' stroke-width='2' stroke-linejoin='miter'/%3E%3C/svg%3E") no-repeat center / contain; }
+.kicker.light::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16'%3E%3Cpath d='M2 14.5h4.5V9L15 2l8.5 7v5.5H28M18.5 4.8V2.2h2.2v4.4' fill='none' stroke='%23ff8a93' stroke-width='2' stroke-linejoin='miter'/%3E%3C/svg%3E"); }
+.roof-tile { position: absolute; left: 0; top: 50%; transform: translate(-50%, -50%); z-index: 3; width: 128px; height: 128px; background: var(--red); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; font-size: .78rem; font-weight: 600; line-height: 1.2; box-shadow: 0 12px 30px rgba(0,0,0,.25); transition: background .15s; }
+.roof-tile:hover { background: #a91825; color: #fff; }
+.roof-tile img { width: 58px; height: auto; }
+.roof-divider { display: block; width: 46px; height: 25px; margin: 0 auto 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16'%3E%3Cpath d='M2 14.5h4.5V9L15 2l8.5 7v5.5H28M18.5 4.8V2.2h2.2v4.4' fill='none' stroke='%23c8202e' stroke-width='2' stroke-linejoin='miter'/%3E%3C/svg%3E") no-repeat center / contain; }
+@media (max-width: 940px) { .roof-tile { left: 50%; top: 0; } }
+/* projects: one feature photo + two supporting, instead of an even three-up */
+@media (min-width: 941px) {
+  .proj-row { grid-template-columns: 1.5fr 1fr 1fr; }
+  .proj-row img { aspect-ratio: auto; height: 380px; }
+}
