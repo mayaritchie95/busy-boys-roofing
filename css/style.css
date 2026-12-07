@@ -529,3 +529,8 @@ a.rating-box:hover { background: #e3e8f0; }
 .fin-banner { display: block; max-width: 728px; } .fin-banner img { width: 100%; height: auto; display: block; }
 /* the services band photo is small; soften it on purpose behind the dark overlay so it never looks pixelated */
 .svc-band-bg img { filter: blur(3px); transform: scale(1.04); }
+/* text ring slowly spins around the still roofline */
+@keyframes rt-spin { to { transform: rotate(360deg); } }
+.roof-tile .rt-ring { animation: rt-spin 16s linear infinite; transform-origin: 50% 50%; }
+.roof-tile:hover .rt-ring { animation-duration: 6s; }
+@media (prefers-reduced-motion: reduce) { .roof-tile .rt-ring { animation: none; } }
