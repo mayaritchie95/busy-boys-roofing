@@ -515,3 +515,8 @@ h3, h4, .hero-feature h3, .step-body h3, .svc-item h3, .why-box h3 { font-weight
   .proj-row { grid-template-columns: 1.5fr 1fr 1fr; }
   .proj-row img { aspect-ratio: auto; height: 380px; }
 }
+figure.about-img, figure.split-img { margin: 0; }
+.about-img figcaption, .split-img figcaption { font-size: .76rem; color: var(--muted); padding-top: 8px; }
+a.rating-box { display: block; text-decoration: none; transition: background .15s; }
+a.rating-box:hover { background: #e3e8f0; }
+.head-center .btn { margin-top: 18px; }
