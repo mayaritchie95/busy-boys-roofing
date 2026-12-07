@@ -543,3 +543,9 @@ a.rating-box:hover { background: #e3e8f0; }
 .roof-tile .rt-roof { width: 52px; height: auto; top: 0; }
 @keyframes rt-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .roof-tile .rt-ring { animation: none; } }
+/* section label mark = the real house from their logo */
+.kicker::before, .kicker.light::before { width: 26px; height: 13px; background: url("/assets/logo-house-red.png") no-repeat center / contain; }
+.roof-tile .rt-roof { width: 62px; }
+/* section labels use the real logo house too */
+.kicker::before { width: 22px; height: 14px; background: url("/assets/logo-house-red.png") no-repeat center / contain; }
+.kicker.light::before { background-image: url("/assets/logo-house-red.png"); }
