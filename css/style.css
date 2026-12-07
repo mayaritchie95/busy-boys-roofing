@@ -549,3 +549,4 @@ a.rating-box:hover { background: #e3e8f0; }
 /* section labels use the real logo house too */
 .kicker::before { width: 22px; height: 14px; background: url("/assets/logo-house-red.png") no-repeat center / contain; }
 .kicker.light::before { background-image: url("/assets/logo-house-red.png"); }
+.rv-who .rv-av { color: #fff; background: var(--navy); font-size: .95rem; font-weight: 600; }
