@@ -14,7 +14,7 @@
   --red-dark: #a8161f;
 
   --text: #1b2233;
-  --body: #5b6476;
+  --body: #333333;
   --muted: #8a92a3;
   --line: #e3e6ec;
   --grey: #eff2f6;
@@ -500,3 +500,10 @@ h2 { font-size: clamp(1.55rem, 2.4vw, 1.95rem); line-height: 1.22; }
 .rv-dots { display: flex; justify-content: center; gap: 9px; margin-top: 34px; }
 .rv-dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: #b9bfca; cursor: pointer; }
 .rv-dots button[aria-current="true"] { background: var(--ink-dark); }
+
+/* ===== text weights matched to their current site (busyboysroofing.com) ===== */
+h2 { font-weight: 600; }
+h3, h4, .hero-feature h3, .step-body h3, .svc-item h3, .why-box h3 { font-weight: 500; }
+.hero h1, .page-hero h1 { font-weight: 500; }
+.btn { font-weight: 600; }
+.main-nav a { font-weight: 500; }
