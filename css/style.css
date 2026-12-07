@@ -520,3 +520,5 @@ figure.about-img, figure.split-img { margin: 0; }
 a.rating-box { display: block; text-decoration: none; transition: background .15s; }
 a.rating-box:hover { background: #e3e8f0; }
 .head-center .btn { margin-top: 18px; }
+/* hero text lines up with the content column below instead of hugging the edge */
+.hero-inner { max-width: var(--wrap); }
