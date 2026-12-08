@@ -550,3 +550,10 @@ a.rating-box:hover { background: #e3e8f0; }
 .kicker::before { width: 22px; height: 14px; background: url("/assets/logo-house-red.png") no-repeat center / contain; }
 .kicker.light::before { background-image: url("/assets/logo-house-red.png"); }
 .rv-who .rv-av { color: #fff; background: var(--navy); font-size: .95rem; font-weight: 600; }
+/* hero headline: a touch larger, set on two lines on wider screens */
+.hero-copy { max-width: none; }
+.hero-copy p { max-width: 620px; }
+.hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.6rem); line-height: 1.06; }
+@media (max-width: 940px) { .br-lg { display: none; } }
+.hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+@media (min-width: 941px) { .hero h1 { white-space: nowrap; } }
