@@ -557,3 +557,7 @@ a.rating-box:hover { background: #e3e8f0; }
 @media (max-width: 940px) { .br-lg { display: none; } }
 .hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
 @media (min-width: 941px) { .hero h1 { white-space: nowrap; } }
+/* hero headline: always exactly two lines, sized to fit the screen width */
+.hero h1 { white-space: normal; font-size: min(4rem, calc((100vw - 48px) / 12.5)); }
+.hero h1 .h1-line { display: block; white-space: nowrap; }
+@media (max-width: 560px) { .hero h1 { font-size: max(1.75rem, calc((100vw - 48px) / 12.5)); } }
